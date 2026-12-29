@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Bot, Plus, Send, PanelLeftClose, PanelLeftOpen, Sparkles, MessageSquare, Sun, Moon, Trash2 } from 'lucide-react';
 
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'https://backend-beige-two-84.vercel.app').replace(/\/$/, '');
 const starter = [{ role: 'assistant', content: 'Hey! I’m Vasanth AI. What would you like to explore today?' }];
 export default function App() {
   const [messages, setMessages] = useState(starter);
