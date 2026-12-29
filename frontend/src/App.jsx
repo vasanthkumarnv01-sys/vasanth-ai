@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Bot, Plus, Send, PanelLeftClose, PanelLeftOpen, Sparkles, MessageSquare, Sun, Moon, Trash2 } from 'lucide-react';
 
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\\/$/, '');
 const starter = [{ role: 'assistant', content: 'Hey! I’m Vasanth AI. What would you like to explore today?' }];
 export default function App() {
   const [messages, setMessages] = useState(starter);
@@ -13,10 +14,10 @@ export default function App() {
     const text = input.trim(); if (!text || busy) return;
     const next = [...messages, { role: 'user', content: text }]; setMessages(next); setInput(''); setBusy(true);
     try {
-      const res = await fetch('/api/chat/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: next.filter(m => m.role !== 'assistant' || m.content !== starter[0].content).map(({ role, content }) => ({ role, content })) }) });
+      const res = await fetch(`${API_BASE_URL}/api/chat/`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: next.filter(m => m.role !== 'assistant' || m.content !== starter[0].content).map(({ role, content }) => ({ role, content })) }) });
       const data = await res.json(); if (!res.ok) throw new Error(data.error || 'Something went wrong.');
       setMessages([...next, { role: 'assistant', content: data.reply }]);
-    } catch (e) { setMessages([...next, { role: 'assistant', content: `**Connection issue**\n\n${e.message}\n\nMake sure the Django backend is running and OPENAI_API_KEY is configured.` }]); }
+    } catch (e) { setMessages([...next, { role: 'assistant', content: `**Connection issue**\n\n${e.message}\n\nCheck that the backend URL is correct and the backend has OPENAI_API_KEY configured.` }]); }
     finally { setBusy(false); }
   };
   const newChat = () => { if (messages.length > 1) setHistory([{ id: Date.now(), title: messages.find(m => m.role === 'user')?.content?.slice(0, 32) || 'New conversation' }, ...history]); setMessages(starter); setInput(''); };
