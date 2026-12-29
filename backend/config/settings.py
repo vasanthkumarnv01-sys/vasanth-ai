@@ -8,7 +8,7 @@ DEBUG = os.getenv('DJANGO_DEBUG', 'False').lower() == 'true'
 # Vercel assigns a *.vercel.app hostname to the deployed API.
 ALLOWED_HOSTS = [
     host.strip()
-    for host in os.getenv('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1,.vercel.app').split(',')
+    for host in os.getenv('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1,.vercel.app,.onrender.com').split(',')
     if host.strip()
 ]
 
